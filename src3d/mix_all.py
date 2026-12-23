@@ -25,6 +25,8 @@ if which == 'v2':
     for i in range(3):
         for j in range(5): t = J + (abs(i - 1) + abs(j - 2)) * .13; m.put(thud(150 - 14 * j, .16, 20), t, .5, (i - 1) * .8); m.put(static(.10), t - .04, .13, (i - 1) * .8)
     m.put(thud(48, 1.2, 4), J, 1.2, 0, .5); m.music('tension', J, 12, .6); m.put(thud(80, .4, 9), J + 2.4, .5)
+    v = load('out/tv_vo.mp3'); v = v / np.abs(v).max()
+    for x0, x1, t in [(0, 2.60, .15), (2.88, 4.84, 3.42), (5.07, 6.07, 7.66), (6.32, 9.34, 8.86)]: seg = v[int(x0 * SR):int(x1 * SR)]; m.voice(edge(seg, .01, .05), t, 1.05)
 if which == 'v3':
     m = Mix(12.4); O, SH = 6.75, 9.0; m.music('sotano1', 0, 6, .34, O); m.put(tone([60, 120], 12.3), 0, .03)
     for t in [.12, 1.95, 3.75, 5.45, 9.75]: m.put(buzz(), t, .75, 0, .2); [m.put(tone([2950, 5900], .07), t + d, .16) for d in (0, .11, .22)]
