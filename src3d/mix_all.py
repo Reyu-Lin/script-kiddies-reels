@@ -27,6 +27,10 @@ if which == 'v2':
     m.put(thud(48, 1.2, 4), J, 1.2, 0, .5); m.music('tension', J, 12, .6); m.put(thud(80, .4, 9), J + 2.4, .5)
     v = load('out/tv_vo.mp3'); v = v / np.abs(v).max()
     for x0, x1, t in [(0, 2.60, .15), (2.88, 4.84, 3.42), (5.07, 6.07, 7.66), (6.32, 9.34, 8.86)]: seg = v[int(x0 * SR):int(x1 * SR)]; m.voice(edge(seg, .01, .05), t, 1.05)
+    e = np.zeros(m.N)
+    for x0, x1, t in [(0, 2.60, .15), (2.88, 4.84, 3.42), (5.07, 6.07, 7.66), (6.32, 9.34, 8.86)]: e[int(t * SR):int((t + x1 - x0) * SR)] = 1
+    q = int(.16 * SR); e = np.convolve(e, np.ones(q) / q, 'same')[:, None]; m.dry *= 1 - .74 * e; m.wet *= 1 - .74 * e; m.mu *= 1 - .35 * e; m.vo *= 1.12
+    if len(sys.argv) > 3: m.vo *= 0 if sys.argv[3] == 'bed' else 1; m.dry *= 0 if sys.argv[3] == 'vo' else 1; m.wet *= 0 if sys.argv[3] == 'vo' else 1; m.mu *= 0 if sys.argv[3] == 'vo' else 1
 if which == 'v3':
     m = Mix(12.4); O, SH = 6.75, 9.0; m.music('sotano1', 0, 6, .34, O); m.put(tone([60, 120], 12.3), 0, .03)
     for t in [.12, 1.95, 3.75, 5.45, 9.75]: m.put(buzz(), t, .75, 0, .2); [m.put(tone([2950, 5900], .07), t + d, .16) for d in (0, .11, .22)]
@@ -47,6 +51,6 @@ if which == 'v4':
         x = tt(.40); m.put(edge(band(np.sign(np.sin(PI2 * r0 * x)), 40, 700) * ex(.40, 5)), q + .25 * (b % 2 == 1), .34, 0, .03)
         if b % 2: m.put(nz(.14, 900, 6000) * ex(.14, 26), q, .34, 0, .5)
     for a in [0, 1.5, 2.75, 4.7, 6.7, 8.2, 10]: m.put(thud(74, .3, 10), a, .45); m.put(key(), a, .7)
-m.save(f'out/{which}.wav'); 
-if len(sys.argv) > 2: finish([f'out/{which}a.mp4', f'out/{which}b.mp4'], f'out/{which}.wav', f'out/{which}_final.mp4')
+m.save(f'out/{which}{sys.argv[3] if len(sys.argv) > 3 else ""}.wav'); 
+if len(sys.argv) == 3: finish([f'out/{which}a.mp4', f'out/{which}b.mp4'], f'out/{which}.wav', f'out/{which}_final.mp4')
 print(which, 'ok')
