@@ -1,0 +1,14 @@
+import * as L from './lib2.js'; const { x, W, H, cl, hash } = L;
+const T = 7.9, lw = 400, lh = 214, X0 = 62, Y0 = 172, RX = 956 - lw, RY = 1330 - lh, vy = RY * 2 / 3.7, vx = RX * 4.05 / 3.7;
+const tri = (d, r) => { d = Math.abs(d) % (2 * r); return d < r ? d : 2 * r - d; }, pos = t => { const d = Math.max(0, T - t); return [X0 + tri(vx * d, RX), Y0 + tri(vy * d, RY)]; };
+const hits = []; for (let k = 0; k < 30; k++) { const a = T - k * RX / vx, b = T - k * RY / vy; if (a > 0) hits.push(a); if (b > 0 && k) hits.push(b); } hits.sort((a, b) => a - b); const C = ['#ff4d5e', '#4dd2ff', '#ffd23f', '#6dff94', '#c08bff', '#ff9a3d']; const near = T - 3.7;
+function logo(g, c, k = 1) { g.save(); g.globalAlpha = k; L.rr(g, 0, 0, lw, lh, 26); g.lineWidth = 12; g.strokeStyle = c; g.stroke(); L.txt(g, 'SCRIPT', lw / 2, 68, '700 100px "Big Shoulders"', c); L.txt(g, 'KIDDIES', lw / 2, 152, '700 100px "Big Shoulders"', c); g.restore(); }
+L.film({ dur: 11.2, tag: 9.0, shade: 0, vo: [[0, 2.23, .15]], ev: [...hits.map((t, i) => [t, 'bop', t === T ? 0 : .5, pos(t)[0] / W * 1.4 - .7, i % 6]), [near, 'aww', .5], [T, 'boom', 1], [T, 'bell', .9], [T + .02, 'crowd', .8], [T - 1.2, 'riser', .35, 0, 1.2]], music: ['neon1', T + .1, 20, .5], bed: 'hum',
+  caps: [{ s: ['NOBODY LEAVES', 'UNTIL IT HITS', 'THE CORNER.'], y: 860, a: .1, b: 2.7, o: { px: 130, hi: 3 } }, { s: ['SO CLOSE.'], y: 860, a: near + .05, b: near + 1.1, o: { px: 150, color: '#ff8a8a' } }, { s: ['YES.'], y: 860, a: T + .1, b: 99, o: { px: 300, color: '#6dff94' } }] }, [], {}, (t, f) => {
+    x.fillStyle = '#04050a'; x.fillRect(0, 0, W, H); const n = hits.filter(h => h <= t).length, c = C[n % 6];
+    for (let i = 10; i > 0; i--) { const [a, b] = pos(t - i * .028); x.save(); x.translate(a, b); logo(x, c, .05); x.restore(); }
+    const [a, b] = pos(t); x.save(); x.translate(a, b); x.shadowColor = c; x.shadowBlur = 40; logo(x, c); x.restore();
+    if (t > T) { x.fillStyle = `rgba(255,255,255,${.85 * Math.exp(-(t - T) * 7)})`; x.fillRect(0, 0, W, H); L.confetti(t - T, 260, 200, 330); }
+    x.fillStyle = 'rgba(0,0,0,.2)'; for (let y = 160; y < 1520; y += 6) x.fillRect(0, y, W, 2.4);
+    x.fillStyle = '#241f2b'; x.beginPath(); x.rect(0, 0, W, H); x.roundRect(50, 160, 980, 1354, 46); x.fill('evenodd'); x.fillStyle = '#cfc6ae'; x.beginPath(); x.roundRect(-10, 40, 1100, 1660, 60); x.roundRect(36, 146, 1008, 1382, 56); x.fill('evenodd'); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.roundRect(36, 146, 1008, 1382, 56); x.roundRect(54, 164, 972, 1346, 44); x.fill('evenodd');
+    x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, 46, W, 8); for (let k = 0; k < 4; k++) L.rr(x, 560 + k * 74, 1594, 52, 26, 8, '#a79e86'); x.fillStyle = f % 40 < 30 ? '#4dff7a' : '#1c6b35'; x.beginPath(); x.arc(950, 1607, 12, 0, 7); x.fill(); L.txt(x, 'BASEMENT 14S', 90, 1610, '700 40px "Outfit"', '#6b634e', 'left'); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, 1690, W, 12); });

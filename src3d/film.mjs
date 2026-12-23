@@ -10,6 +10,7 @@ const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } }); pg.on(
 await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction(() => window.READY, null, { timeout: 120000 });
 const grab = f => pg.evaluate(i => { window.draw(i); return document.getElementById('c').toDataURL('image/jpeg', .94); }, f).then(s => Buffer.from(s.split(',')[1], 'base64'));
 const N = await pg.evaluate(() => window.FRAMES);
+if (mode === 'meta') { fs.writeFileSync('out/'+name+'.json', JSON.stringify(await pg.evaluate(() => window.META))); console.log(name, N); await br.close(); srv.close(); process.exit(0); }
 if (mode === 'still') { for (const f of a.split(',').map(Number)) { const t = Date.now(); fs.writeFileSync(`stills/${name}-${String(f).padStart(4, '0')}.jpg`, await grab(f)); console.log(f, Date.now() - t, 'ms of', N); } }
 else { const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'mjpeg', '-framerate', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.tmp.mp4']); const end = Math.min(N, +b); for (let f = +a; f < end; f++) { if (!ff.stdin.write(await grab(f))) await new Promise(k => ff.stdin.once('drain', k)); } ff.stdin.end(); await new Promise(k => ff.on('close', k)); fs.renameSync(out + '.tmp.mp4', out); console.log('done', a, end); }
 await br.close(); srv.close();
