@@ -7,6 +7,8 @@ def snd(k, a, dur):
     if k == 'thud': return thud(80, .4, 9)
     if k == 'boom': return thud(50, 1., 5) + .15 * np.pad(nz(.3, 200, 3000) * ex(.3, 14), (0, int(1. * SR) - int(.3 * SR)))
     if k == 'printer': d = dur or .3; return nz(d, 600, 5000) * (np.sin(PI2 * 38 * tt(d)) > 0)
+    if k == 'tone': return tone([note(0) * 2 ** (a / 12), 2 * note(0) * 2 ** (a / 12)], .42, 4)
+    if k == 'spark': return nz(.16, 2000, 11000) * ex(.16, 18) * (rng.random(int(.16 * SR)) > .5)
     if k == 'dots': d = dur; t = tt(d); return edge((nz(d, 900, 7000) * (.35 + .65 * (np.sin(PI2 * 96 * t) > .2)) + .5 * np.sign(np.sin(PI2 * 192 * t)) * .5 + .3 * np.sin(PI2 * 480 * t)) * (.85 + .15 * np.sin(PI2 * 11 * t)), .006, .02) * .6
     if k == 'feed': return (nz(.07, 300, 3000) * ex(.07, 40) + thud(130, .07, 30)[:int(.07 * SR)])
     if k == 'rip': d = .38; return nz(d, 700, 9000) * np.linspace(.4, 1, int(d * SR)) * (.5 + .5 * rng.random(int(d * SR)))
@@ -45,8 +47,11 @@ for e in J['ev']:
     if g and t < T: m.put(snd(k, a, a), t, g * .6, float(np.clip(pan, -1, 1)))
 for q in ('music', 'music2'):
     if q in J: m.music(J[q][0], J[q][1], J[q][2], J[q][3], J[q][4] if len(J[q]) > 4 else None)
-v = load(f'vo/{n}.mp3'); v = v / np.abs(v).max(); e = np.zeros(m.N)
-for x0, x1, t in J['vo']: seg = v[int(x0 * SR):int((x1 + .04) * SR)]; m.voice(edge(seg, .008, .05), t, 1.1); e[int(t * SR):int((t + x1 - x0) * SR)] = 1
+e = np.zeros(m.N); VC = {}
+for z in J['vo']:
+    x0, x1, t = z[:3]; k = z[3] if len(z) > 3 else n
+    if k not in VC: v = load(f'vo/{k}.mp3'); VC[k] = v / np.abs(v).max()
+    seg = VC[k][int(x0 * SR):int((x1 + .04) * SR)]; m.voice(edge(seg, .008, .05), t, 1.1); e[int(t * SR):int((t + x1 - x0) * SR)] = 1
 q = int(.14 * SR); e = np.convolve(e, np.ones(q) / q, 'same')[:, None]; m.dry *= 1 - .42 * e; m.wet *= 1 - .5 * e; m.mu *= 1 - .4 * e
 sp = e[:, 0] > .9; r = lambda s: 20 * np.log10(np.sqrt(np.mean(band(s, 300, 3400)[sp] ** 2)) + 1e-9); print(n, 'voz-fondo dB', round(r(m.vo) - r((m.dry + m.mu).mean(1) * .45), 1))
 m.save(f'out/{n}.wav'); 
