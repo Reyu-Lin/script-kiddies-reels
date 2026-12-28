@@ -31,5 +31,5 @@ def sound(m):
     for i,(n,s) in enumerate((('sotano1',0),('local1',0),('oficina1',0),('neon1',0),('titulo',0))): m.music(n,i*D,s,.2,(i+1)*D)
     m.music('sotano1',5*D,0,.2)
     for i in range(N): m.put(thud(75,.4,9),i*D,1.1); m.put(tone([392*2**(i*2/12),588*2**(i*2/12)],.3,7),i*D,.25); m.put(edge(nz(.12,800,6000),.02,.07),max(0,i*D-.06),.25)
-    m.put(siren(.85),4*D+1.15,.25); sting(m,5*D+.02)
+    m.put(siren(.85),4*D+1.15,.13); sting(m,5*D+.02)
 main('hideout',[Shot(N*D+1.6,build,lab)],sound,ws=.5)

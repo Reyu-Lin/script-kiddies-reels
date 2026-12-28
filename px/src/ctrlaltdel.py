@@ -15,7 +15,7 @@ def st(m='smile',talk=None,look=(0,0),cm='flat',jump=0,frozen=False,cape=False,l
         c['C'].on.show(not off); c['C'].off.show(off); c['cf'].set((0,0),cm,0,frozen or off or blinks(v,5) and not frozen); c['C'].set(0,0,0)
         if frozen: c['cf'].set((.8,.6),'flat',.5,False)
     return g
-kb=lambda i,L,y=196:(lambda d,v,p:bubble(d,[60,135,208][i],y,L,([45,135,226][i],y+len(L)*14+38),u=(v-.1)/(sum(map(len,L))*.045)))
+kb=lambda i,L,y=272:(lambda d,v,p:bubble(d,[60,135,208][i],y,L,([45,135,226][i],y+len(L)*14+38),u=(v-.1)/(sum(map(len,L))*.045)))
 sy=lambda n,f:(lambda m,t:blip(m,t+.1,n,f,.42,int(t*7)))
 B=[dict(d=2.2,cam=A,fn=st('fear',look=(0,1),frozen=True),cap=('THE COMPUTER IS FROZEN',),cy=100,sfx=lambda m,t:m.put(edge(tone([220,233],1.6),.02,.1),t+.1,.2)),
  dict(d=2.0,cam=A,fn=st('flat',0,frozen=True,l3=[(0,0),(-.8,0),(-.8,0)]),draw=kb(0,['I DO NOTHING','ALONE.']),sfx=sy(7,240)),
