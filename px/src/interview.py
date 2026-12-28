@@ -13,4 +13,4 @@ B=[dict(d=2.3,cam=A,say=('boss',['ANY PREVIOUS','CONVICTIONS?']),pose={'boss':b(
  dict(d=1.5,cam=A,pose={'boss':lambda v:b('fear' if v<.8 else 'smug',(.8,0)),'red':n()}),
  dict(d=1.8,cam=A,say=('boss',["YOU'RE HIRED."]),pose={'boss':b('smile',R=(80,-20,20)),'red':n(L=(160,20,10),R=(160,20,10),z=.1)},y=78,sfx=lambda m,t:ding(m,t+.6)),
  dict(d=2.8,cam=A,say=('red',['GREAT. I ALREADY','HAVE YOUR PASSWORD.']),pose={'boss':lambda v:b('smile' if v<1.4 else 'fear',(.8,0),wide=1 if v<1.4 else 1.15),'red':n('smug')},y=66,sfx=lambda m,t:sting(m,t+1.4))]
-Play('interview',['JOB INTERVIEW,','BUT ILLEGAL'],{'boss':(BOSS,-1.25,-.5,.1,16,1.08),'red':(RED,1.25,-.5,.1,-16,1.0)},s,B,('oficina2',56,.16),hl=(1,),ty=28,tdur=2.3).go()
+Play('interview',['JOB INTERVIEW,','BUT ILLEGAL'],{'boss':(BOSS,-1.08,-.5,.1,16,1.08),'red':(RED,1.1,-.5,.1,-16,1.0)},s,B,('oficina2',56,.16),hl=(1,),ty=28,tdur=2.3).go()
