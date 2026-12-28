@@ -7,5 +7,5 @@ for k,x in enumerate(d):
     if not a<=k<b: continue
     dt=D.datetime(2027,1,24)+D.timedelta(days=k//4,hours=H[k%4]); y=x['youtubeData']
     print(x['id'],x['uuid'],x['publicationDate']['dateTime'],'->',dt.isoformat())
-    print(json.dumps(dict(autoPublish=True,draft=x['draft'],text=x['text'],media=x['media'],providers=[{'network':p['network']} for p in x['providers']],publicationDate=dict(dateTime=dt.isoformat(),timezone='Europe/Madrid'),instagramData=dict(autoPublish=True,type=x['instagramData']['type'],showReelOnFeed=True,isAiGenerated=False),youtubeData=y,tiktokData=dict(privacyOption='PUBLIC_TO_EVERYONE',title=x['tiktokData']['title'],isAigc=False)),ensure_ascii=False,separators=(',',':')))
+    print(json.dumps(dict(autoPublish=True,draft=x['draft'],text=x['text'],media=x['media'],providers=[{'network':p['network']} for p in x['providers']],publicationDate=dict(dateTime=dt.isoformat(),timezone='Europe/Madrid'),instagramData=dict(autoPublish=True,type=x['instagramData']['type'],showReelOnFeed=True,isAiGenerated=False),youtubeData=y,tiktokData=dict(privacyOption='PUBLIC_TO_EVERYONE',title=x['tiktokData']['title'],isAigc=True)),ensure_ascii=False,separators=(',',':')))
 print(len(d))

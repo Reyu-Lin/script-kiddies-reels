@@ -20,3 +20,8 @@ Left to write (75 px written): fax cassette pager everyvirus modemvsphone getawa
 Scheduled 2/1: 00 trojan, 02 movie, 18 evo, 21 newhire; 3/1: 00 modem, 02 basement, 18 gdoor. NEXT FREE: 3/1 21:00 (move old post k=7 first: python3 mv.py k k+1 prints the payload to 24/1 onwards; k = slot number counted from 2/1 00:00).
 Metricool stores its own copy of the video. Check films with cs2.sh names -> /tmp/x.png
 Scheduled 3/1 21 talkcop; 4/1 00 crtworks 02 quiet 18 gtakes 21 dotmatrix; 5/1 00 safety 02 skulls 18 virus1 21 domino. NEXT FREE: 6/1 00:00 = k 16 (old k16..39 still to move). After 11/1 21:00 slots 12-13/1 hold puzzles, free ones 14/1 on except 21:00 (wires until 18/1).
+Scheduled 6/1: love bug3 whistle heist; 7/1: every net95 court porsche; 8/1: crew switch rogue micro; 9/1 00 alibi 02 thennow (order 00,02,18,21). NEXT FREE: 9/1 18:00 = k 30 (old k30..39 left to move).
+Phone films need PHONE.update((names)) (play.py) so the hand holds a handset. obra.mp3 lasts 7.6 s only.
+## 28 Dec 21:40 HUGO: TikTok told him to turn the AI notice ON. From now on tiktokData.isAigc = TRUE in every post, new and already scheduled (Instagram/YouTube stay off unless he asks).
+Relabelled so far: 29/12 00:00 to 8/1 21:00. Still to relabel: 9/1 00:00, 02:00; 12-18/1 (13 posts); 24-31/1 (30 posts). mv.py payloads already carry isAigc true.
+Checked OK, not scheduled: logins lights wake95 allcops granscam rotary cdlaser lock phish saveicon usb3 illegalco
