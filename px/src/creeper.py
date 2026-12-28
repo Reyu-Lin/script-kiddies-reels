@@ -20,14 +20,16 @@ def S1(x):
     with rig(x,-1.2,0) as c: f=crp()
     with rig(x,-1.0,0) as c2: f2=rp()
     def u(t,i,v):
-        a=t*1.5; X=lambda q:1.75*math.sin(q); vv=math.cos(a); c.set(X(a),0,hop(t,4,.25),rz=30*vv); f.set((.8*vv,0),'fear' if i>=4 else 'smug',.6,False)
+        a=t*1.5; X=lambda q:1.1*math.sin(q); vv=math.cos(a); c.set(X(a),0,hop(t,4,.25),rz=30*vv); f.set((.8*vv,0),'fear' if i>=4 else 'smug',.6,False)
         c2.show(i>=4); q=a-.62; c2.set(X(q),.35,hop(t+.1,4,.2),rz=30*math.cos(q)); f2.set((.8*math.cos(q),0),'mad',.3,False)
     return u
 def S2(x):
     big(x)
     with rig(x,-1.2,0) as c2: f2=rp()
-    with rig(x+1.6,-1.6,0) as t_: box(0,0,0,1.1,.3,1.3,mat('#9aa3b2',.6),.2)
-    def u(t,i,v): c2.set(-.7,0,hop(t,2,.12)); f2.set((.6,-.3) if v<1 else (0,0),'smug',0,blinks(t))
+    with rig(x,-1.55,0) as c:
+        with at(k=.62): f=crp()
+    def u(t,i,v):
+        z=hop(t,2,.12); c2.set(-.55,0,z); f2.set((.8,.7) if int(v/1.6)%2==0 else (0,0),'smug',0,blinks(t)); w=6*math.sin(t*5); c.set(.45+.05*math.sin(t*5),.12,1.98+z,ry=w); f.set((-.8,-.6) if int(v/1.6)%2==0 else (0,0),'smile',.5*(int(t*7)%2) if v%3.2>1.9 else 0,blinks(t,1))
     return u
 Story('creeper',['THE FIRST VIRUS','WANTED TO PLAY'],(1,),["In 1971, a tiny program did something new.","It jumped from one computer to another.","And it left a message. I'm the creeper. Catch me if you can.","That was it. It broke nothing. It just wanted to play.","So somebody wrote a second program, to catch it.","They called it the Reaper.","And that is how antivirus was born. One guy, chasing his friend's joke.","Full game and free demo on itch dot io."],[S0,S1,S2],[0,1,0,1,1,1,2,2],[('sotano1',0,30,.17)],gaps=[.2,.25,.3,.3,.25,.45,.3,0],walls=['#6a5a4a','#5a5a7a','#6a5a4a'],capy=404,cams={i:(1.75,5.2) for i in range(8)},
  lab2=cap2(l0=('CAMBRIDGE, USA. 1971',),l2=("I'M THE CREEPER :",'CATCH ME IF YOU CAN')),sfx=lambda m,T:([popsfx(m,.5+i*.33,300+60*i,.25) for i in range(3)],[m.put(thud(180+30*(i%2),.08,30),T[3]+i*.17,.35) for i in range(36)],sting(m,T[5]+.1))).go()
