@@ -12,7 +12,7 @@ def st(ux=None,um='smile',cm='flat',talk=0,big=1,cover=False):
         if ux is not None: a,b=ux; u=ease(v/.35); c['U'].set(a+(b-a)*u,0,hop(v,3,.12)*(v<1)+(1.2 if cover else 0),k=big,sz=1); c['uf'].set((0,0) if talk else (.7,.4),um,(.25+.5*(int(v*9)%2)) if talk and v<talk else 0,blinks(v))
         c['cf'].set((-.7,-.1),cm,0,blinks(v,2))
     return g
-ub=lambda L,x,y=190:(lambda d,v,p:bubble(d,x,y,L,(x-8,y+len(L)*14+30),u=(v-.1)/(sum(map(len,L))*.045)))
+ub=lambda L,x,y=250:(lambda d,v,p:bubble(d,x,y,L,(x-8,y+len(L)*14+30),u=(v-.1)/(sum(map(len,L))*.045)))
 sy=lambda n:(lambda m,t:(popsfx(m,t,500),blip(m,t+.15,n,380,.42,int(t*5))))
 ty=lambda v:dict(mood='mad',look=(.8,-.2),L=(60+12*math.sin(v*36),0,38),R=(60+12*math.cos(v*39),0,38),lean=4)
 K=lambda n:(lambda m,t:[m.put(key(),t+i*.09,.75) for i in range(n)])
