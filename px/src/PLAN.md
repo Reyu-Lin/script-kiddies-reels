@@ -12,3 +12,8 @@ voice ads: illegalco, breaklaw, onefloppy, problems, crimebiz, trailer
 evo: hideout, phones, moviereal, loading
 loops: multiply, radio, moneyprinter, proxies
 true stories: moth(1947), creeper(1971), morris(1988), gdtpirates(2013), phonecall
+
+## State 28 Dec 19:05
+Scheduled: homework 30/12 00:00, floppy 30/12 21:00, disks47 31/12 00:00, prison 31/12 21:00, payphone 1/1 00:00, police 1/1 21:00. Wires 4..last moved to 13-18 Jan 21:00. Ready unscheduled: basement, evo.
+Left to write (75 px written): fax cassette pager everyvirus modemvsphone getaway nickname mole resign onefloppy crimebiz trailer phones moviereal loading moneyprinter proxies morris + 2
+## 19:20 all 95 pixel films are WRITTEN and queued (95 + 5 earlier = 100). Left: render queue, contact-sheet check of every one, fix, push, schedule.
