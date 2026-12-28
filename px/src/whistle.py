@@ -55,7 +55,7 @@ def l2(d,t,p):
     if 4.5<t<6.4: tag(d,135,28,'THE NETWORK BELIEVES IT','THE METER STOPS',p['free'],seg(t,4.5,5.0))
     if t>6.5: tag(d,135,28,'CALL ANYWHERE. FREE.','FIXED LONG AGO. SORRY.',None,seg(t,6.5,7.1))
 def sound(m):
-    m.music('obra',0,8,.14); [m.put(nz(.06,2000,7000)*ex(.06,60),i*.055,.35) for i in range(8)]; popsfx_=lambda t,f:m.put(edge(tone([f,f*1.5],.2,9)),t,.3); popsfx_(.5,700); popsfx_(1.15,900)
+    m.music('local3',0,40,.14); [m.put(nz(.06,2000,7000)*ex(.06,60),i*.055,.35) for i in range(8)]; popsfx_=lambda t,f:m.put(edge(tone([f,f*1.5],.2,9)),t,.3); popsfx_(.5,700); popsfx_(1.15,900)
     b=2.6; m.put(edge(tone([350,440],2.2),.05,.05),b+.1,.1); [m.put(click(),b+.3+i*.33,.8) for i in range(6)]
     x=tt(1.75); m.put(edge(np.sin(PI2*2600*x+.8*np.sin(PI2*24*x))*.7+nz(1.75,2000,6000)*.12,.03,.05),b+2.62,.3); m.put(click(),b+4.4,1.2); m.put(thud(120,.3,12),b+4.4,.8); m.put(bell(),b+4.45,.5)
     [m.put(edge(tone([a,c],.09)),b+6.4+i*.13,.3) for i,(a,c) in enumerate(((697,1209),(770,1336),(852,1477),(941,1336),(697,1477),(770,1209),(852,1336)))]; m.put(edge(tone([440,480],1.0)),b+7.6,.12)

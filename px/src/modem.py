@@ -42,7 +42,7 @@ def inside():
     return upd
 def l1(d,t,p): title(d,['WHY YOUR OLD','MODEM SCREAMED'],44,{1:YE})
 def l2(d,t,p):
-    if .3<t<2.5: tag(d,196,40,'FROM THE PC','ONES AND ZEROS',p['bits'],seg(t,.3,.8))
+    if .3<t<2.5: tag(d,186,40,'FROM THE PC','ONES AND ZEROS',p['bits'],seg(t,.3,.8))
     if 2.6<t<4.6: tag(d,96,40,'THE CHIP','TURNS THEM INTO SOUND',p['chip'],seg(t,2.6,3.1))
     if 4.7<t<6.8: tag(d,100,40,'THE SCREAM','TWO MODEMS SAYING HELLO',p['sp'],seg(t,4.7,5.2))
     if 6.9<t<9.0: tag(d,135,42,'OLD PHONE LINES','ONLY CARRIED SOUND',None,seg(t,6.9,7.3))

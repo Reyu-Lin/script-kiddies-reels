@@ -25,4 +25,5 @@ B=[dict(d=2.7,cam=c_,say=('scam',['HELLO, YOUR PC HAS','A VIRUS, MADAM.']),pose=
  dict(d=2.9,cam=((.8,-17,4.1),(0,0,2.9),4.7),say=('gran',["THAT'S 40 SCAMMERS",'THIS WEEK.']),pose={'gran':lambda v:dict(mood='smug',look=(0,0),L=(70,-12,80),R=(70,-12,80))},y=40,sfx=lambda m,t:ding(m,t+1.4))]
 VO['scam']=200
 SCM=dict(top='#c9ced4',leg='#2f3b52',hair='#1b1512',style='short',skin='#e8b590',tie='#8d55b8')
+PHONE.update(('gran','scam'))
 Play('granscam',['HE CALLED THE','WRONG GRANDMA'],{'gran':(GRAN,0,-.5,.35,0,1.02),'scam':(SCM,19.7,.35,.55,0,1.05)},s,B,('oficina3',50,.14),hl=(1,),ty=26,tdur=2.6).go()

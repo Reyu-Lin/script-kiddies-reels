@@ -17,3 +17,6 @@ true stories: moth(1947), creeper(1971), morris(1988), gdtpirates(2013), phoneca
 Scheduled: homework 30/12 00:00, floppy 30/12 21:00, disks47 31/12 00:00, prison 31/12 21:00, payphone 1/1 00:00, police 1/1 21:00. Wires 4..last moved to 13-18 Jan 21:00. Ready unscheduled: basement, evo.
 Left to write (75 px written): fax cassette pager everyvirus modemvsphone getaway nickname mole resign onefloppy crimebiz trailer phones moviereal loading moneyprinter proxies morris + 2
 ## 19:20 all 95 pixel films are WRITTEN and queued (95 + 5 earlier = 100). Left: render queue, contact-sheet check of every one, fix, push, schedule.
+Scheduled 2/1: 00 trojan, 02 movie, 18 evo, 21 newhire; 3/1: 00 modem, 02 basement, 18 gdoor. NEXT FREE: 3/1 21:00 (move old post k=7 first: python3 mv.py k k+1 prints the payload to 24/1 onwards; k = slot number counted from 2/1 00:00).
+Metricool stores its own copy of the video. Check films with cs2.sh names -> /tmp/x.png
+Scheduled 3/1 21 talkcop; 4/1 00 crtworks 02 quiet 18 gtakes 21 dotmatrix; 5/1 00 safety 02 skulls 18 virus1 21 domino. NEXT FREE: 6/1 00:00 = k 16 (old k16..39 still to move). After 11/1 21:00 slots 12-13/1 hold puzzles, free ones 14/1 on except 21:00 (wires until 18/1).

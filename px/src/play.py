@@ -1,6 +1,7 @@
 # Small stage language for dialogue films.
 from toon import *
 VO={'boss':150,'kid':300,'red':240,'gran':420,'cop':170,'cop2':200,'new':330}
+PHONE=set()
 class Play:
     """cast {id:(spec dict,x,y,z,rz,k)}; beats: dict(d, cam=id|(p,q,h), h, say=(id,[lines]), pose={id:kwargs or fn(v)->kwargs}, fn=callable(v,ctx), off='down'|'left'|'right' for a voice outside the frame, sfx=fn(m,t))"""
     def __init__(s,name,titl,cast,sett,beats,music=('oficina2',6,.16),ty=40,tdur=None,hl=(),endy=322,ws=.55):
@@ -11,13 +12,18 @@ class Play:
         s.T=b
     def build(s):
         s.ctx=s.sett() or {}; s.A={i:Actor(x,y,z,r,k,**sp) for i,(sp,x,y,z,r,k) in s.cast.items()}; s.xyz={i:(x,y,z,k) for i,(sp,x,y,z,r,k) in s.cast.items()}
+        s.HS={}
+        for a in PHONE:
+            x,y,z,k=s.xyz[a]; e=.1 if s.cast[a][0].get('hood') else 0; m_=mat('#e0364a' if a!='kid' else '#22262f',.35)
+            with rig(x,y,z,0,k) as h: limb([(.73+e,-.55-e,2.42),(.87+e,-.6-e,2.76),(.77+e,-.55-e,3.12)],.105,m_); sph(.66+e,-.53-e,2.38,.19,m_); sph(.68+e,-.53-e,3.16,.19,m_)
+            s.HS[a]=h; grp()
         def upd(t):
             i=[j for j in range(len(s.beats)) if t>=s.t0[j]-1e-6][-1]; q=s.beats[i]; v=t-s.t0[i]; sayer=q.get('say',(None,))[0]; n=sum(map(len,q['say'][1])) if sayer else 0; td=.1+n*.05; pts={}
             for a,A in s.A.items():
                 kw=dict(mood='flat',look=(0,0),seed=len(a)*3+ord(a[0])); p=q.get('pose',{}).get(a,{}); p=p(v) if callable(p) else p
                 if sayer==a: kw.update(talk=.1<v<td); v<td and kw.update(R=talkhands(t,ord(a[0])))
                 elif sayer in s.xyz and abs(s.xyz[sayer][0]-s.xyz[a][0])>.3: kw.update(look=(max(-1,min(1,(s.xyz[sayer][0]-s.xyz[a][0])*.7)),0))
-                kw.update(p); A.set(t,**kw); x,y,z,k=s.xyz[a]; pts[a]=(x+kw.get('x',0),y,z+3.05*k+kw.get('z',0))
+                kw.update(p); A.set(t,**kw); a in s.HS and (s.HS[a].show(kw.get('R',(0,))[0]==133),s.HS[a].set(kw.get('x',0),0,kw.get('z',0))); x,y,z,k=s.xyz[a]; pts[a]=(x+kw.get('x',0),y,z+3.05*k+kw.get('z',0))
             c=q.get('cam'); c=c(v) if callable(c) else c; h=q.get('h',5.2)
             if isinstance(c,str): x,y,z,k=s.xyz[c]; P=(x+.7,y-16,z+2.55*k+1.0); Q=(x,y,z+2.35*k-(q.get('dz',0)))
             else: P,Q,h=c

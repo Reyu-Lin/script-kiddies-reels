@@ -118,14 +118,14 @@ YE=(255,206,58); WH=(250,246,235)
 def tag(d,x,y,a,b=None,to=None,u=1,f=None):
     "two-line label with a dotted leader, typed on with u 0..1"
     f=f or V16; A=a[:max(1,int(len(a)*min(1,u*2)))]; B=(b or '')[:int(len(b or '')*max(0,u*2-1))]; w=max(d.textlength(a,font=f),d.textlength(b or '',font=f))+11; h=31 if b else 18
-    x0=round(max(6,min(W-8-w,x-w/2)))
+    x0=round(max(13,min(W-14-w,x-w/2)))
     if to:
         n=int(math.hypot(to[0]-x,to[1]-y)/3)+1
         for i in range(int(n*u)): px_,py_=x+(to[0]-x)*i/n,y+(to[1]-y)*i/n; d.rectangle((px_,py_,px_+(i%2==0),py_+(i%2==0)),fill=YE if i%2==0 else (30,24,30))
         d.rectangle((to[0]-2,to[1]-2,to[0]+2,to[1]+2),fill=(12,10,20)); d.rectangle((to[0]-1,to[1]-1,to[0]+1,to[1]+1),fill=YE)
     d.rectangle((x0-1,y-1,x0+w,y+h),fill=(12,10,20)); d.rectangle((x0,y,x0+w-1,y+h-1),fill=(34,28,50)); d.text((x0+6,y-1),A,font=f,fill=WH); b and d.text((x0+6,y+12),B,font=f,fill=YE)
 def endcard(d,u):
-    y=ENDY[0]; k=ease(u/.35); y=round(y+(1-k)*(170 if y>200 else -100)); d.rectangle((14,y-1,W-15,y+53),fill=(12,10,20)); d.rectangle((15,y,W-16,y+52),fill=(34,28,50)); d.rectangle((15,y,W-16,y+2),fill=YE)
+    y=ENDY[0]; k=ease(u/.35); y=round(y+(1-k)*(170 if y>60 else -100)); d.rectangle((14,y-1,W-15,y+53),fill=(12,10,20)); d.rectangle((15,y,W-16,y+52),fill=(34,28,50)); d.rectangle((15,y,W-16,y+2),fill=YE)
     txt(d,(W/2,y+16),'SCRIPT KIDDIES',F16,YE,None); txt(d,(W/2,y+32),'FULL GAME AND FREE DEMO',V16,WH,None); txt(d,(W/2,y+44),'ON ITCH.IO',V16,WH,None)
 def title(d,lines,y=62,c=None,f=F16):
     for i,l in enumerate(lines): txt(d,(W/2,y+i*(f.size+3)),l,f,(c or {}).get(i,WH),ow=2)

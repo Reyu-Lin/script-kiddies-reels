@@ -14,4 +14,5 @@ B=[dict(d=2.6,cam=K,say=('kid',['PAY $1,000,000 OR','I DELETE YOUR FILES.']),pos
  dict(d=2.0,cam=G,say=('gran',['WHAT COLOR,','SWEETIE?']),pose={'gran':g()},y=58),
  dict(d=1.6,cam=K,say=('kid',['...BLUE.']),pose={'kid':k('sad',(0,-.8),head=(12,0,0))},y=70),
  dict(d=2.8,cam=G,say=('gran',['DINNER AT 7.','WASH YOUR HANDS.']),pose={'gran':g('smug',(0,0))},y=58,sfx=lambda m,t:sting(m,t+1.0))]
+PHONE.update(('gran','kid'))
 Play('ransom',['WORST RANSOM','NEGOTIATOR EVER'],{'kid':(KID,.35,-.6,0,0,1.08),'gran':(GRAN,20,-.6,0,0,1.05)},s,B,('sotano1',40,.16),hl=(0,),ty=26,tdur=2.5).go()

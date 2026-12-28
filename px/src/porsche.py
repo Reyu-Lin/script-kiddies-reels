@@ -55,7 +55,7 @@ def build():
         cam((x+.9,-19,4.6),(x+(.35 if s==3 else 0),0,[2.75,3.05,3.5,3.05][s]),7.6 if s!=2 else 8.4)
     return upd
 def lab(d,t,p):
-    if t<T[1]+.1: title(d,['HE HACKED A RADIO','TO WIN A PORSCHE'],30,{1:YE})
+    if t<T[1]+.1: title(d,['HE HACKED A RADIO','TO WIN A PORSCHE'],130,{1:YE})
     st=t<T[2]-.05 or T[5]-.05<=t<T[6]-.05
     if st: txt(d,(p['sg'][0],p['sg'][1]),'CALLER 102' if t<T[5] else 'YOU WIN!',F24,WH,None)
     V.cap(d,t,222 if st else 350,skip=(8,))

@@ -32,7 +32,7 @@ def side():
     return upd
 def front():
     "the head sweeps and leaves dots: a skull"
-     box(0,.3,-6,4.7,.1,14,'#f7f3ea',0); [cyl(e*2.12,.22,-3+i*.6,.1,.04,'#b9ae93',rot=(90,0,0)) for e in(-1,1) for i in range(14)]; grp(); D=[]
+    box(0,.3,-6,4.7,.1,14,'#f7f3ea',0); [cyl(e*2.12,.22,-3+i*.6,.1,.04,'#b9ae93',rot=(90,0,0)) for e in(-1,1) for i in range(14)]; grp(); D=[]
     for x,z,c in paperdots(SK_,-1.53,3.0,.34,None):
         with rig(x,.2,z) as q: cyl(0,0,-.03,.155,.05,mat('#1a1420',.6),rot=(90,0,0),n=16)
         D.append((x,z,q))

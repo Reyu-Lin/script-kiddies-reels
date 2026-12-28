@@ -30,7 +30,7 @@ def lab(d,t,p):
     if 6.3<t<8.0: bubble(d,110,200,['I DID NOT ORDER','ANYTHING.'],(p['f'][0],p['f'][1]),u=(t-6.3)/.7)
     if 8.1<t: tag(d,135,86,'IN A HURRY? THAT IS THE HOOK','CHECK WHO SENT IT',None,seg(t,8.6,9.3)) if t>8.6 else None
 def sound(m):
-    m.music('obra',0,20,.12); d=11.5; m.put(edge(nz(d,120,700)*(.6+.4*np.sin(PI2*.4*tt(d))),.3,.3),0,.12); q=tt(.5); m.put(edge(np.sin(PI2*np.cumsum(np.linspace(900,300,len(q)))/44100),.01,.1),.5,.25); m.put(nz(.35,300,3000)*ex(.35,10),1.0,.4)
+    m.music('sotano3',0,30,.12); d=11.5; m.put(edge(nz(d,120,700)*(.6+.4*np.sin(PI2*.4*tt(d))),.3,.3),0,.12); q=tt(.5); m.put(edge(np.sin(PI2*np.cumsum(np.linspace(900,300,len(q)))/44100),.01,.1),.5,.25); m.put(nz(.35,300,3000)*ex(.35,10),1.0,.4)
     for i in range(14): f=400+60*(i%5); q=tt(.09); m.put(edge(np.sin(PI2*np.cumsum(np.linspace(f,f*2,len(q)))/44100),.01,.02),1.8+i*.63,.13)
     m.put(tone([1318,1760],.4,6),2.1,.3); m.put(click(),6.2,1.3); m.put(thud(150,.2,16),6.2,.9); m.put(edge(nz(.8,600,5000)*np.linspace(.2,1,len(tt(.8))),.02,.05),8.0,.35); m.put(nz(.6,300,4000)*ex(.6,7),8.6,.5); m.put(tone([110,165,220],.9,3),8.65,.4)
 import px; ENDY[0]=330
