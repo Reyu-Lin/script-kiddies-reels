@@ -65,7 +65,7 @@ class Voice:
         s.end=t
     def chunks(s,i,n=15):
         o=[]; c=''
-        for w in s.lines[i].upper().replace(' DOT IO','.IO').split():
+        for w in s.lines[i].upper().replace(' DOT IO','.IO').replace('P O V','POV').replace('F B I','FBI').replace('C D','CD').split():
             if c and len(c)+1+len(w)>n: o.append(c); c=w
             else: c=(c+' '+w).strip()
         return o+[c]

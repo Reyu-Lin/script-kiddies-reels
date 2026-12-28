@@ -1,0 +1,6 @@
+from ad import *
+def acts(t,i,v):
+    r=[dict(mood='mad',L=(95,-10,20),R=(20,14,10)),dict(mood='smile',L=(75,0,75),R=(75,0,75)),dict(mood='smile',look=(0,.8),R=(140,14,30)),dict(mood='smug',look=(0,.8)),dict(mood='fear',look=(0,.8),L=(120,20,40),R=(120,20,40)),dict(mood='smile',look=(0,0),L=(160,20,10),R=(160,20,10),z=hop(t,3,.15)),dict(mood='smile',look=(-.8,0)),dict(mood='smug',look=(0,0))][i]
+    return {'red':r,'cop':dict(hide=not(i==6),mood='mad',look=(.8,0),z=-2.6*(1-ease(v/.3)),L=(75,-10,60),R=(75,-10,60))}
+Ad('breaklaw',["This game wants you to break the law.","Do not worry. It is 1995. Nobody knows what the law is yet.","You split your time between scanning, profiles and surveillance.","Get it right, and the whole scene calls you a genius.","Get it wrong, and your crew gets an angry report.","Get greedy, and you make a million.","Get too greedy, and you meet this guy.","Full game and free demo on itch dot io."],['THIS GAME WANTS YOU','TO BREAK THE LAW'],(1,),{'red':(RED,.5,-.4,.35,0,1.15),'cop':(COP,-1.4,-.7,.2,10,1.05)},room('#6a4a78','#5a4032'),
+  {2:('pc',52,14,1130),3:('rev',60,20,280),5:('unit',30,26,350)},acts,('local2',12,.17),sfx=lambda m,T:(sting(m,T[6]+.9),m.put(siren(1.6),T[6],.1))).go()

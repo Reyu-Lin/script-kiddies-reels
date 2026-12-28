@@ -14,7 +14,7 @@ def s():
     return {}
 CEL=((.9,-19,4.2),(0,0,2.9),8.2); LUX=((20.8,-19,4.4),(20,0,2.9),8.0)
 KIDP=dict(KID,top='#f08a2a',hood=None,style='short',leg='#f08a2a')
-B=[dict(d=2.0,cam=CEL,cap=('DAY 1',),pose={'kid':dict(mood='sad',look=(0,-.6)),'cop':dict(x=9)},sfx=lambda m,t:[m.put(thud(70,.7,5),t+.05,1.2),m.put(tone([310,740],.9,4),t+.05,.35)]),
+B=[dict(d=2.0,cam=CEL,cap=('DAY 1',),cy=108,pose={'kid':dict(mood='sad',look=(0,-.6)),'cop':dict(x=9)},sfx=lambda m,t:[m.put(thud(70,.7,5),t+.05,1.2),m.put(tone([310,740],.9,4),t+.05,.35)]),
  dict(d=2.2,cam=CEL,say=('cop',['NO COMPUTERS','IN HERE, KID.']),pose={'kid':dict(mood='sad',look=(.8,.2)),'cop':dict(mood='smug',look=(-.8,0),rz=-20)},y=120),
  dict(d=1.8,cam=((.2,-17,4.2),(-.55,0,2.75),5.4),say=('kid',['IS THERE WI-FI?']),pose={'kid':lambda v:dict(mood='flat' if v<.9 else 'smug',look=(0,0)),'cop':dict(mood='flat',look=(-.8,0),rz=-20)},y=56),
  dict(d=1.5,cam=CEL,cap=('DAY 7',),say=('cop',['WHERE IS HE?!']),y=92,pose={'kid':dict(x=8),'cop':dict(mood='fear',x=-.8,look=(-.4,0),wide=1.1)},sfx=lambda m,t:m.put(thud(60,.5,7),t,1)),

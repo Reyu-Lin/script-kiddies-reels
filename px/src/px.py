@@ -5,8 +5,8 @@ import bpy, kit
 from kit import *
 from mathutils import Matrix, Vector, Euler
 W,H,FPS=270,480,12
-ENDT=1.9; ENDY=[322]
-RIG=[]; GID=[0]
+POST=[None]; ENDT=1.9; ENDY=[322]
+RIG=[]; GID=[0]; ALLR=[]
 class rig:
     "with rig() as r: build; later r.set(...) moves everything inside"
     def __init__(s,x=0,y=0,z=0,r=0,k=1): s.l=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(r),4,'Z')@Matrix.Scale(k,4)
@@ -14,19 +14,22 @@ class rig:
         s.e=bpy.data.objects.new('rig',None); bpy.context.scene.collection.objects.link(s.e); w=S[-1]@s.l
         if RIG: s.e.parent=RIG[-1].e; s.base=RIG[-1].w.inverted()@w
         else: s.base=w
+        s.par=RIG[-1] if RIG else None; s.on=True; s.kids=[]; ALLR.append(s)
         s.w=w; s.e.matrix_basis=s.base; S.append(w); RIG.append(s); GID[0]+=1; return s
     def __exit__(s,*a): S.pop(); RIG.pop(); GID[0]+=1
     def set(s,x=0,y=0,z=0,rx=0,ry=0,rz=0,k=1,sx=1,sy=1,sz=1):
         s.e.matrix_basis=s.base@Matrix.Translation((x,y,z))@Euler([math.radians(a) for a in(rx,ry,rz)]).to_matrix().to_4x4()@Matrix.Diagonal((k*sx,k*sy,k*sz,1))
-    def show(s,on=True):
-        def go(o):
-            o.hide_render=not on
-            for c in o.children: go(c)
-        go(s.e)
+    def show(s,on=True): s.on=bool(on)
+def resolve():
+    "hidden parents hide everything below them, whatever the children asked for"
+    for r in ALLR:
+        r.vis=r.on and (r.par is None or r.par.vis)
+        for o in r.kids:
+            if o.hide_render==r.vis: o.hide_render=not r.vis
 def grp(): GID[0]+=1
 def adopt(o,world):
     o.pass_index=GID[0]
-    if RIG: o.parent=RIG[-1].e; o.matrix_basis=RIG[-1].w.inverted()@world
+    if RIG: RIG[-1].kids.append(o); o.parent=RIG[-1].e; o.matrix_basis=RIG[-1].w.inverted()@world
     else: o.matrix_basis=world
     return o
 def _link(d,m,loc=None):
@@ -139,9 +142,9 @@ def run(name,shots,sound,spp=6,world='#3a4a6a',ws=.5,only=None,pal=60,amp=9,rela
             z=pickle.load(open(cache,'rb')); fr+=[(n0+j,j/FPS,sh,cv2.imdecode(b_,1)[...,::-1],p_) for j,(b_,p_) in enumerate(z)][:n1-n0]; t0+=sh.dur; continue
         want=[i for i in range(n0,n1) if only is None or any(abs(i/FPS-o)<.5/FPS for o in only)]; mine=[]
         if want:
-            reset(); RIG.clear(); GID[0]=1; scene(spp,world,ws); upd=sh.build()
+            reset(); RIG.clear(); ALLR.clear(); GID[0]=1; scene(spp,world,ws); upd=sh.build()
             for i in want:
-                u=(i-n0)/FPS; upd(u); bpy.context.scene.render.filepath=f'{D}/f.exr'; sys.stdout.flush(); fd=os.dup(1); nul=os.open(os.devnull,os.O_WRONLY); os.dup2(nul,1); bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); os.dup2(fd,1); os.close(fd); os.close(nul)
+                u=(i-n0)/FPS; upd(u); resolve(); bpy.context.scene.render.filepath=f'{D}/f.exr'; sys.stdout.flush(); fd=os.dup(1); nul=os.open(os.devnull,os.O_WRONLY); os.dup2(nul,1); bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); os.dup2(fd,1); os.close(fd); os.close(nul)
                 mine.append((i,u,sh,inked(*readexr(f'{D}/f.exr')),{k:proj(p) for k,p in getattr(upd,'pts',{}).items()}))
             if only is None: pickle.dump([(cv2.imencode('.png',m[3][...,::-1])[1],m[4]) for m in mine],open(cache,'wb'))
         fr+=mine; t0+=sh.dur
@@ -153,13 +156,14 @@ def run(name,shots,sound,spp=6,world='#3a4a6a',ws=.5,only=None,pal=60,amp=9,rela
         out.append(np.array(g))
     print(name,len(fr),'frames',round(time.time()-tm),'s',flush=True)
     if only is not None:
-        cv2.imwrite(f'/home/claude/px/out/{name}_prev.png',np.hstack([cv2.resize(o,None,fx=2,fy=2,interpolation=cv2.INTER_NEAREST) for o in out])[...,::-1]); return
+        cv2.imwrite(f'/home/claude/px/out/{name}_prev.png',np.hstack([cv2.resize(o,None,fx=2,fy=2,interpolation=cv2.INTER_NEAREST) if POST[0] is None else cv2.resize(POST[0](cv2.resize(o,(1080,1920),interpolation=cv2.INTER_NEAREST),f[0]/FPS),(540,960),interpolation=cv2.INTER_AREA) for o,f in zip(out,fr)])[...,::-1]); return
     encode(name,out,sound,T)
 def encode(name,out,sound,T):
     from snd import Mix
     m=Mix(T); sound(m); w=f'/home/claude/px/out/{name}.wav'; m.save(w); subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-af','loudnorm=I=-15:TP=-1.5','-ar','44100',w.replace('.wav','_n.wav')],check=True)
-    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',w.replace('.wav','_n.wav'),'-vf','scale=1080:1920:flags=neighbor,fps=24','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(T),f'/home/claude/px/out/{name}.mp4'],stdin=subprocess.PIPE)
-    for o in out: ff.stdin.write(o.tobytes())
+    po=POST[0]; sz=f'{W}x{H}' if po is None else '1080x1920'
+    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',sz,'-r',str(FPS),'-i','-','-i',w.replace('.wav','_n.wav'),'-vf','scale=1080:1920:flags=neighbor,fps=24','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(T),f'/home/claude/px/out/{name}.mp4'],stdin=subprocess.PIPE)
+    for i,o in enumerate(out): ff.stdin.write((o if po is None else po(cv2.resize(o,(1080,1920),interpolation=cv2.INTER_NEAREST),i/FPS)).tobytes())
     ff.stdin.close(); ff.wait(); os.remove(w)
 def main(name,shots,sound,**k):
     a=sys.argv[1:]

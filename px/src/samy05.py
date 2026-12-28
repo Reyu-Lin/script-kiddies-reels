@@ -1,0 +1,30 @@
+from story import *
+SM=dict(top='#2a2f3d',leg='#3a3a4a',hair='#17130f',style='spike',skin='#d8a070')
+def S0(x):
+    a=act(x-.7,SM); deskpc(x+1.45,.3,0,w=1.5,k=3.6,scr='#8fc4ff')
+    def u(t,i,v): a.set(t,mood='sad' if i==0 else 'smug',look=(.6,.2) if i else (0,-.2),L=(20,14,20),R=(140,14,30) if i==1 else (60+12*math.sin(t*36),0,40) if i==2 else (20,14,20))
+    return u
+def S1(x):
+    sp=[KID,RED,GRAN,BOSS,COP,dict(top='#c85a7a',hair='#7a3a20',style='long',skin='#e8b590'),dict(top='#4aa06a',hair='#1d1a22',style='mohawk',skin='#a8714c'),dict(top='#3a8a9a',hair='#c9ced4',style='bald',skin='#c98d63'),dict(top='#e07a3a',hair='#f0c04a',style='spike'),dict(top='#8a5a8a',hair='#5a3018',style='bun',skin='#f0c6a6')]
+    A=[]; P=[(0,-1.9),(-1.15,-1.3),(1.15,-1.3),(-1.9,-.3),(-.62,-.3),(.62,-.3),(1.9,-.3),(-1.2,.8),(0,.8),(1.2,.8)]
+    [box(x,y,0,6,1.0,h,mat('#4a4a7a',.7),.03) for y,h in((-.25,.7),(.85,1.6))]
+    for j,(a,b) in enumerate(P): A.append(act(x+a,sp[j],y=b,z=0 if j<3 else .7 if j<7 else 1.6,k=.72))
+    grp(); H=[]
+    for j,(a,b) in enumerate(P):
+        with rig(x+a,b-.3,(0 if j<3 else .7 if j<7 else 1.6)+2.75) as h: [sph(e*.1,0,.08,.14,mat('#ff4d6d',.4,.6),(1,.5,1)) for e in(-1,1)]; cyl(0,0,-.24,.02,.28,mat('#ff4d6d',.4,.6),.2)
+        H.append(h)
+    def u(t,i,v):
+        n=[1,1,1,1+int(v*3.4),10,10,10,10,10][min(i,8)]
+        for j,(a,h) in enumerate(zip(A,H)): on=j<n; a.root.show(on); h.show(on); a.set(t,mood='smile',look=(0,0),L=(150,20,20),R=(150,20,20),z=hop(t+j*.13,2.5,.12),seed=j); h.set(0,0,.1*math.sin(t*4+j),k=1.1)
+    return u
+def S2(x):
+    a=act(x,SM,k=1.1)
+    with rig(x+.98,-1.45,-.35) as b_: box(0,0,1.9,.6,.45,1.0,mat('#e8c98a',.6),.1); sph(0,0,3.05,.3,mat('#6a9a3a',.7),(1,.8,.4))
+    def u(t,i,v): a.set(t,mood='smile' if i==4 else 'fear',look=(.7,-.2) if i==4 else (0,0),wide=1 if i==4 else 1.2,R=(85,15,30) if i==4 else (150,20,20),L=(20,14,20) if i==4 else (150,20,20)); b_.show(i==4)
+    return u
+def S3(x):
+    a=act(x-.4,SM); c1=act(x+1.35,BOSS,y=.2); c2=act(x-1.9,dict(BOSS,skin='#e8b590',glasses='#0c0c10'),y=.2)
+    def u(t,i,v): a.set(t,mood='fear' if i<7 else 'smile',look=(.7,0) if i<7 else (0,0),L=(150,20,20) if i<7 else (20,14,20),R=(150,20,20) if i<7 else (150,20,20)); c1.set(t,mood='mad' if i<7 else 'flat',look=(-.7,0)); c2.set(t,mood='mad' if i<7 else 'flat',look=(.7,0))
+    return u
+Story('samy05',['1,000,000 FRIENDS','IN 20 HOURS'],(0,),["In 2005, a guy named Samy wanted more friends.","So he wrote a tiny piece of code on his profile.","If you visited it, you became his friend. And your page did the same to everyone else.","One became two. Two became ten.","He went out for a burrito.","He came back to almost one million friend requests.","The whole site had to shut down.","The Secret Service came. He got three years of probation. Now he does security.","Full game and free demo on itch dot io."],[S0,S1,S2,S3],[0,0,0,1,2,2,1,3,3],[('neon2',0,20,.17)],gaps=[.2,.2,.3,.35,.5,.4,.35,.25,0],walls=['#5a4a8a','#3a5a9a','#d99a5a','#6a6a7a'],cams={3:(2.35,6.8),6:(2.35,6.8)},
+ lab2=cap2(l3=('BUT MOST OF ALL,','SAMY IS MY HERO')),sfx=lambda m,T:([popsfx(m,T[3]+j/3.4,300*2**(j/12),.3) for j in range(9)],m.put(nz(.1,900,5000)*ex(.1,40),T[4]+.9,.6),sting(m,T[5]+.3),m.put(siren(1.8),T[7],.1))).go()

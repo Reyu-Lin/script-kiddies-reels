@@ -4,7 +4,7 @@ from px import *
 import px,time,importlib
 import re
 src=open('unplug.py').read().split('\nENDY[0]')[0]; exec(src)
-reset(); RIG.clear(); scene(20,ws=.55); u=build()
+reset(); RIG.clear(); ALLR.clear(); scene(20,ws=.55); u=build()
 s=bpy.context.scene; s.render.filepath='/tmp/b.exr'
 def T(n,k=3):
     a=[]
