@@ -50,10 +50,10 @@ def inside():
 def l1(d,t,p): title(d,['A CEREAL TOY','GOT FREE CALLS'],36,{1:YE})
 def l2(d,t,p):
     txt(d,p['m'],f'$ {9.12+int(t*4)*.05:.2f}' if t<4.4 else '$ 0.00',V16,(200,52,44) if t<4.4 else (40,130,70),None)
-    if .2<t<2.2: tag(d,135,28,'THE LONG DISTANCE LINE','EVERY MINUTE COSTS',p['ex'],seg(t,.2,.7))
-    if 2.6<t<4.4: tag(d,135,28,'THE WHISTLE: 2600 HZ','"THIS LINE IS FREE"',p['w'],seg(t,2.6,3.0))
-    if 4.5<t<6.4: tag(d,135,28,'THE NETWORK BELIEVES IT','THE METER STOPS',p['free'],seg(t,4.5,5.0))
-    if t>6.5: tag(d,135,28,'CALL ANYWHERE. FREE.','FIXED LONG AGO. SORRY.',None,seg(t,6.5,7.1))
+    if .2<t<2.2: tag(d,135,112,'THE LONG DISTANCE LINE','EVERY MINUTE COSTS',p['ex'],seg(t,.2,.7))
+    if 2.6<t<4.4: tag(d,135,112,'THE WHISTLE: 2600 HZ','"THIS LINE IS FREE"',p['w'],seg(t,2.6,3.0))
+    if 4.5<t<6.4: tag(d,135,112,'THE NETWORK BELIEVES IT','THE METER STOPS',p['free'],seg(t,4.5,5.0))
+    if t>6.5: tag(d,135,112,'CALL ANYWHERE. FREE.','FIXED LONG AGO. SORRY.',None,seg(t,6.5,7.1))
 def sound(m):
     m.music('local3',0,40,.14); [m.put(nz(.06,2000,7000)*ex(.06,60),i*.055,.35) for i in range(8)]; popsfx_=lambda t,f:m.put(edge(tone([f,f*1.5],.2,9)),t,.3); popsfx_(.5,700); popsfx_(1.15,900)
     b=2.6; m.put(edge(tone([350,440],2.2),.05,.05),b+.1,.1); [m.put(click(),b+.3+i*.33,.8) for i in range(6)]
