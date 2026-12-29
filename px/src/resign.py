@@ -12,6 +12,6 @@ B=[dict(d=2.2,cam=A,fn=st(),say=('kid',['I QUIT CRIME.']),y=88,pose=dict(kid=kd(
  dict(d=2.2,cam=BB,fn=st(),say=('boss',['RETURN THE LAPTOP','AND THE BALACLAVA.']),pose=dict(boss=bs(),kid=kd()),y=44),
  dict(d=1.9,cam=KK,fn=st(),say=('kid',['OK. ANYTHING ELSE?']),pose=dict(kid=kd('smile'),boss=bs()),y=44),
  dict(d=2.2,cam=BB,fn=st(),say=('boss',['EXIT INTERVIEW.']),pose=dict(boss=bs('smug',(0,0)),kid=kd()),y=44,sfx=lambda m,t:m.put(thud(50,.8,4),t+.9,1)),
- dict(d=2.4,cam=A,fn=st(),say=('cop',['HI. HAVE A SEAT.']),y=62,pose=dict(cop=lambda v:dict(x=-20.0,mood='smile',look=(-.7,-.2),R=(20,14,20)),kid=kd('fear',(.6,.2),wide=1.2),boss=bs('smug',(0,0))),sfx=lambda m,t:(door(m,t),sting(m,t+.5))),
+ dict(d=2.4,cam=A,fn=st(),say=('cop',['HI. HAVE A SEAT.']),y=62,pose=dict(cop=lambda v:dict(x=-20.0,mood='smile',look=(-.7,-.2),R=(20,14,20)),kid=kd('fear',(.6,.2),wide=1.2),boss=bs('smug',(0,0))),sfx=lambda m,t:(m.put(thud(90,.35,10),t,1.1),m.put(edge(tone([240,310],.35,6)),t+.02,.2),sting(m,t+.5))),
  dict(d=2.8,cam=BB,fn=st(),say=('boss',['WE VALUE','YOUR FEEDBACK.']),pose=dict(boss=bs('smile',(0,0)),cop=dict(x=9)),y=44)]
 Play('resign',['HOW TO','QUIT CRIME'],{'kid':(KID,-1.35,-.6,0,10,1.0),'boss':(BOSS,1.0,.5,0,0,1.08),'cop':(COP,20,1.3,.35,0,1.0)},s,B,('oficina4',10,.16),hl=(1,),ty=26,tdur=2.15).go()

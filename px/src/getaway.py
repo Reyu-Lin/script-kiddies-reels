@@ -13,7 +13,7 @@ def s():
             H=r.uniform(3.6,6.2); box(0,3.6,0,2.6,.8,H,mat(['#c96a5a','#e0a85a','#7a9a6a','#9a7ab0'][i%4],.8,bump=2),.05); [box(-.7+a*1.4,3.18,1.0+b*1.3,.6,.05,.75,mat('#dff0ff',.4,.5),.02) for a in(0,1) for b in range(int((H-1)/1.3))]
         HS.append(h); grp()
     with rig() as C: car()
-    with rig(0,2.0,0) as PC:
+    with rig(0,-3.0,-.55) as PC:
         car('#f1f1f1',True)
         with rig(-.35,0,2.6) as r1: box(0,0,0,.6,.5,.28,mat('#ff2a2a',.4,4),.05)
         with rig(.35,0,2.6) as r2: box(0,0,0,.6,.5,.28,mat('#2a5aff',.4,4),.05)
@@ -37,7 +37,7 @@ B=[bt(1.9,'kid',88,['DRIVE! DRIVE!'],st(0),pose={'kid':dict(mood='fear',look=(.8
  bt(2.0,'gran',186,['SEATBELTS FIRST.'],st(0),pose={'gran':dict(mood='flat',look=(-.8,0)),'kid':dict(mood='sad',look=(.8,0))}),
  dict(d=1.5,cam=A,fn=st(0),cap=('CLICK.',),cy=40,pose={'kid':dict(mood='sad',look=(0,-.7))},sfx=lambda m,t:m.put(click(),t+.3,1.6)),
  dict(d=2.2,cam=A,fn=st(.8),cap=('GETAWAY SPEED: 19 MPH',),cy=40,pose={'gran':dict(mood='smile',look=(.8,0)),'kid':dict(mood='mad',look=(.8,0))},sfx=hum(55)),
- dict(d=2.6,cam=A,fn=st(.8,pol=lambda v:-9+6.9*v),cap=('THE POLICE PASSED US.',),cy=40,pose={'gran':dict(mood='smile',look=(.8,0)),'kid':lambda v:dict(mood='fear',look=(max(-1,min(1,-2+1.5*v)),0),wide=1.2)},sfx=lambda m,t:(hum(55)(m,t),m.put(siren(2.4),t,.25))),
+ dict(d=2.6,cam=A,fn=st(.8,pol=lambda v:-8.5+6.4*v),cap=('THE POLICE PASSED US.',),cy=40,pose={'gran':dict(mood='smile',look=(.8,0)),'kid':lambda v:dict(mood='fear',look=(max(-1,min(1,-2+1.5*v)),0),wide=1.2)},sfx=lambda m,t:(hum(55)(m,t),m.put(siren(2.4),t,.25))),
  bt(2.0,'kid',88,["THEY DIDN'T","EVEN LOOK!"],st(.8),pose={'kid':dict(mood='smile',look=(.8,.2))},ex=hum(55)),
  bt(3.0,'gran',186,['NOBODY EVER','LOOKS, DEAR.'],st(.8,blink=True),pose={'gran':dict(mood='smug',look=(0,0))},ex=lambda m,t:(hum(55)(m,t),[m.put(click(),t+.3*i,.7) for i in range(9)]))]
 Play('getaway',['THE BEST','GETAWAY DRIVER'],{'kid':(KID,-.86,.15,.4,0,.8),'gran':(GRAN,.72,.15,.4,0,.8)},s,B,('tension',4,.16),hl=(1,),ty=26,tdur=1.85).go()
